@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FindIt AI | Lost & Found</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">FindIt <span>AI</span></div>
+    <div class="nav-label">Smart Campus Lost & Found</div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">AI-POWERED CAMPUS SOLUTION</span>
+
+        <h1>Lost something?<br>
+            <span>Let's find it.</span>
+        </h1>
+
+        <p>
+            Upload an image and let our AI help identify
+            visually similar items reported as found.
+        </p>
+
+        <a href="#search" class="primary-btn">
+            Find My Item
+        </a>
+    </div>
+</section>
+
+<main class="container">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="notice">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="stats">
+        <div class="stat-card">
+            <h2>{{ lost_count }}</h2>
+            <p>Lost Reports</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ found_count }}</h2>
+            <p>Found Reports</p>
+        </div>
+    </section>
+
+    <!-- SEARCH FOR LOST ITEM -->
+
+    <section class="section" id="search">
+
+        <div class="section-heading">
+            <span class="tag">AI MATCHING</span>
+            <h2>Find a lost item</h2>
+            <p>
+                Upload a photo of your lost item to search
+                through reported found items.
+            </p>
+        </div>
+
+        <form action="/search"
+              method="POST"
+              enctype="multipart/form-data"
+              class="form-card">
+
+            <label>Lost item photograph</label>
+            <input type="file"
+                   name="image"
+                   accept="image/*"
+                   required>
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Last seen location</label>
+                    <input type="text"
+                           name="location"
+                           placeholder="e.g. College library">
+                </div>
+
+                <div>
+                    <label>Date lost</label>
+                    <input type="date"
+                           name="item_date">
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Search Possible Matches
+            </button>
+        </form>
+
+    </section>
+
+
+    <!-- REPORT LOST OR FOUND -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <span class="tag">COMMUNITY REPORTS</span>
+            <h2>Report an item</h2>
+            <p>
+                Register a lost or found item to help
+                connect it with its owner.
+            </p>
+        </div>
+
+        <form action="/report"
+              method="POST"
+              enctype="multipart/form-data"
+              class="form-card">
+
+            <label>Report type</label>
+
+            <select name="item_type" required>
+                <option value="">Select report type</option>
+                <option value="lost">I lost an item</option>
+                <option value="found">I found an item</option>
+            </select>
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Item name</label>
+                    <input type="text"
+                           name="item_name"
+                           placeholder="e.g. Black backpack"
+                           required>
+                </div>
+
+                <div>
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="">Select category</option>
+                        <option value="Backpack">Backpack</option>
+                        <option value="Bottle">Bottle</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Books">Books</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Color, brand, identifying features..."
+                      rows="3"></textarea>
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Location</label>
+                    <input type="text"
+                           name="location"
+                           placeholder="Where lost or found">
+                </div>
+
+                <div>
+                    <label>Date</label>
+                    <input type="date"
+                           name="item_date">
+                </div>
+
+            </div>
+
+            <label>Upload item photograph</label>
+            <input type="file"
+                   name="image"
+                   accept="image/*"
+                   required>
+
+            <button type="submit" class="primary-btn">
+                Submit Report
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- MATCH RESULTS -->
+
+    {% if results is not none %}
+
+    <section class="section">
+
+        <div class="section-heading">
+            <span class="tag">SEARCH RESULTS</span>
+            <h2>Possible matches</h2>
+            <p>
+                Candidates are ranked using image similarity,
+                location and date information.
+            </p>
+        </div>
+
+        {% if results %}
+
+        <div class="results-grid">
+
+            {% for item in results %}
+
+            <div class="result-card">
+
+                <img src="{{ url_for(
+                    'uploaded_file',
+                    filename=item.image_path.split('/')[-1]
+                ) }}"
+                     alt="Found item">
+
+                <div class="result-content">
+
+                    <h3>{{ item.item_name }}</h3>
+
+                    <p class="category">
+                        {{ item.category }}
+                    </p>
+
+                    <div class="score">
+                        <span>Combined ranking score</span>
+                        <strong>{{ item.final_score }}%</strong>
+                    </div>
+
+                    <div class="score">
+                        <span>Image similarity score</span>
+                        <strong>{{ item.image_score }}%</strong>
+                    </div>
+
+                    <p class="details">
+                        <strong>Location:</strong>
+                        {{ item.location or "Not provided" }}
+                    </p>
+
+                    <p class="details">
+                        <strong>Date:</strong>
+                        {{ item.item_date or "Not provided" }}
+                    </p>
+
+                    <p class="details">
+                        <strong>Visual result:</strong>
+                        {{ item.visual_label }}
+                    </p>
+
+                    <p class="disclaimer">
+                        Possible match only. Verify ownership
+                        with identifying details.
+                    </p>
+
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="notice">
+            No found-item reports are available yet.
+            Please check again after more items are reported.
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <h3>FindIt AI</h3>
+    <p>AI-Based Lost and Found Object Matching System</p>
+    <p>College Project Prototype</p>
+</footer>
+
+</body>
+</html>

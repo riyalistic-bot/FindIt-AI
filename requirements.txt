@@ -1,0 +1,10 @@
+
+Flask
+gunicorn
+torch
+torchvision
+Pillow
+numpy
+scikit-learn
+matplotlib
+opencv-python
