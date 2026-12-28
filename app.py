@@ -71,7 +71,8 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 app = Flask(__name__)
 
-app.secret_key = os.environ.get("SECRET_KEY", "change-this-for-local-development")
+app.secret_key = os.environ["SECRET_KEY"]
+
 
 # Maximum upload size = 8 MB
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
@@ -262,8 +263,6 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 # ============================================================
 
 app = Flask(__name__)
-
-app.secret_key = os.environ.get("SECRET_KEY", "change-this-for-local-development")
 
 # Maximum upload size = 8 MB
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
