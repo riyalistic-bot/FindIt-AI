@@ -1,294 +1,1116 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FindIt AI | Lost & Found</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindIt AI — Smart Lost & Found</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='script.js') }}">
+    </script>
 </head>
+
 
 <body>
 
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
 <header class="navbar">
-    <div class="logo">FindIt <span>AI</span></div>
-    <div class="nav-label">Smart Campus Lost & Found</div>
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            ✦
+        </div>
+
+        <div>
+            <div class="brand-name">
+                FindIt<span>AI</span>
+            </div>
+
+            <div class="brand-subtitle">
+                Smart Campus Lost & Found
+            </div>
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="#how">
+            How it works
+        </a>
+
+        <a href="#report">
+            Report Item
+        </a>
+
+        <a href="#search"
+           class="nav-button">
+
+            Find My Item
+
+        </a>
+
+    </nav>
+
 </header>
 
-<section class="hero">
-    <div class="hero-content">
-        <span class="tag">AI-POWERED CAMPUS SOLUTION</span>
 
-        <h1>Lost something?<br>
-            <span>Let's find it.</span>
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-background"></div>
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="pulse"></span>
+            AI-POWERED CAMPUS SOLUTION
+        </div>
+
+
+        <h1>
+            Lost something?
+            <br>
+
+            <span>
+                Let AI help you find it.
+            </span>
         </h1>
 
-        <p>
-            Upload an image and let our AI help identify
-            visually similar items reported as found.
+
+        <p class="hero-description">
+
+            FindIt AI compares photographs of lost and
+            found objects using computer vision to identify
+            possible matches — making campus lost & found
+            faster and smarter.
+
         </p>
 
-        <a href="#search" class="primary-btn">
-            Find My Item
-        </a>
+
+        <div class="hero-buttons">
+
+            <a href="#search"
+               class="button button-primary">
+
+                <span>⌕</span>
+                Find My Item
+
+            </a>
+
+
+            <a href="#report"
+               class="button button-secondary">
+
+                Report a Found Item
+
+            </a>
+
+        </div>
+
+
+        <div class="hero-trust">
+
+            <div>
+                <strong>AI</strong>
+                <span>Computer Vision</span>
+            </div>
+
+            <div>
+                <strong>24/7</strong>
+                <span>Available</span>
+            </div>
+
+            <div>
+                <strong>Smart</strong>
+                <span>Matching</span>
+            </div>
+
+        </div>
+
     </div>
+
+
+    <!-- FLOATING AI CARD -->
+
+    <div class="ai-preview">
+
+        <div class="preview-header">
+
+            <span class="status-dot"></span>
+
+            FindIt AI
+
+            <span class="live">
+                ACTIVE
+            </span>
+
+        </div>
+
+
+        <div class="preview-images">
+
+            <div class="preview-image">
+                <div class="image-placeholder">
+                    🎒
+                </div>
+
+                <span>
+                    Lost item
+                </span>
+            </div>
+
+
+            <div class="match-line">
+                <span>AI</span>
+            </div>
+
+
+            <div class="preview-image">
+                <div class="image-placeholder">
+                    🎒
+                </div>
+
+                <span>
+                    Found item
+                </span>
+            </div>
+
+        </div>
+
+
+        <div class="preview-result">
+
+            <div>
+
+                <span>
+                    Visual similarity
+                </span>
+
+                <strong>
+                    81.02%
+                </strong>
+
+            </div>
+
+
+            <div class="mini-progress">
+
+                <div style="width:81%"></div>
+
+            </div>
+
+
+            <div class="match-badge">
+                ✓ Possible Match
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-<main class="container">
 
-    {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            {% for message in messages %}
-                <div class="notice">{{ message }}</div>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
+<!-- =====================================================
+     STATISTICS
+===================================================== -->
 
-    <section class="stats">
-        <div class="stat-card">
-            <h2>{{ lost_count }}</h2>
-            <p>Lost Reports</p>
-        </div>
+<section class="stats-section">
 
-        <div class="stat-card">
-            <h2>{{ found_count }}</h2>
-            <p>Found Reports</p>
-        </div>
-    </section>
+    <div class="stats-container">
 
-    <!-- SEARCH FOR LOST ITEM -->
+        <div class="stat">
 
-    <section class="section" id="search">
+            <div class="stat-icon">
+                ◇
+            </div>
 
-        <div class="section-heading">
-            <span class="tag">AI MATCHING</span>
-            <h2>Find a lost item</h2>
-            <p>
-                Upload a photo of your lost item to search
-                through reported found items.
-            </p>
-        </div>
+            <div>
 
-        <form action="/search"
-              method="POST"
-              enctype="multipart/form-data"
-              class="form-card">
+                <strong>
+                    {{ lost_count }}
+                </strong>
 
-            <label>Lost item photograph</label>
-            <input type="file"
-                   name="image"
-                   accept="image/*"
-                   required>
-
-            <div class="form-grid">
-
-                <div>
-                    <label>Last seen location</label>
-                    <input type="text"
-                           name="location"
-                           placeholder="e.g. College library">
-                </div>
-
-                <div>
-                    <label>Date lost</label>
-                    <input type="date"
-                           name="item_date">
-                </div>
+                <span>
+                    Lost Reports
+                </span>
 
             </div>
 
-            <button type="submit" class="primary-btn">
-                Search Possible Matches
-            </button>
-        </form>
-
-    </section>
-
-
-    <!-- REPORT LOST OR FOUND -->
-
-    <section class="section">
-
-        <div class="section-heading">
-            <span class="tag">COMMUNITY REPORTS</span>
-            <h2>Report an item</h2>
-            <p>
-                Register a lost or found item to help
-                connect it with its owner.
-            </p>
         </div>
 
-        <form action="/report"
-              method="POST"
-              enctype="multipart/form-data"
-              class="form-card">
 
-            <label>Report type</label>
+        <div class="stat-divider"></div>
 
-            <select name="item_type" required>
-                <option value="">Select report type</option>
-                <option value="lost">I lost an item</option>
-                <option value="found">I found an item</option>
-            </select>
 
-            <div class="form-grid">
+        <div class="stat">
 
-                <div>
-                    <label>Item name</label>
-                    <input type="text"
-                           name="item_name"
-                           placeholder="e.g. Black backpack"
-                           required>
-                </div>
+            <div class="stat-icon green">
+                ✓
+            </div>
 
-                <div>
-                    <label>Category</label>
-                    <select name="category" required>
-                        <option value="">Select category</option>
-                        <option value="Backpack">Backpack</option>
-                        <option value="Bottle">Bottle</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Books">Books</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
+            <div>
+
+                <strong>
+                    {{ found_count }}
+                </strong>
+
+                <span>
+                    Found Reports
+                </span>
 
             </div>
 
-            <label>Description</label>
-            <textarea name="description"
-                      placeholder="Color, brand, identifying features..."
-                      rows="3"></textarea>
+        </div>
 
-            <div class="form-grid">
 
-                <div>
-                    <label>Location</label>
-                    <input type="text"
-                           name="location"
-                           placeholder="Where lost or found">
-                </div>
+        <div class="stat-divider"></div>
 
-                <div>
-                    <label>Date</label>
-                    <input type="date"
-                           name="item_date">
-                </div>
+
+        <div class="stat">
+
+            <div class="stat-icon purple">
+                ✦
+            </div>
+
+            <div>
+
+                <strong>
+                    AI
+                </strong>
+
+                <span>
+                    Siamese CNN
+                </span>
 
             </div>
 
-            <label>Upload item photograph</label>
-            <input type="file"
-                   name="image"
-                   accept="image/*"
-                   required>
-
-            <button type="submit" class="primary-btn">
-                Submit Report
-            </button>
-
-        </form>
-
-    </section>
-
-
-    <!-- MATCH RESULTS -->
-
-    {% if results is not none %}
-
-    <section class="section">
-
-        <div class="section-heading">
-            <span class="tag">SEARCH RESULTS</span>
-            <h2>Possible matches</h2>
-            <p>
-                Candidates are ranked using image similarity,
-                location and date information.
-            </p>
         </div>
 
-        {% if results %}
+    </div>
 
-        <div class="results-grid">
+</section>
 
-            {% for item in results %}
 
-            <div class="result-card">
+<main class="main-container">
 
-                <img src="{{ url_for(
-                    'uploaded_file',
-                    filename=item.image_path.split('/')[-1]
-                ) }}"
-                     alt="Found item">
 
-                <div class="result-content">
+<!-- =====================================================
+     FLASH MESSAGES
+===================================================== -->
 
-                    <h3>{{ item.item_name }}</h3>
+{% with messages = get_flashed_messages() %}
 
-                    <p class="category">
-                        {{ item.category }}
-                    </p>
+    {% if messages %}
 
-                    <div class="score">
-                        <span>Combined ranking score</span>
-                        <strong>{{ item.final_score }}%</strong>
-                    </div>
+        {% for message in messages %}
 
-                    <div class="score">
-                        <span>Image similarity score</span>
-                        <strong>{{ item.image_score }}%</strong>
-                    </div>
+            <div class="flash-message">
 
-                    <p class="details">
-                        <strong>Location:</strong>
-                        {{ item.location or "Not provided" }}
-                    </p>
+                <span>✓</span>
 
-                    <p class="details">
-                        <strong>Date:</strong>
-                        {{ item.item_date or "Not provided" }}
-                    </p>
+                {{ message }}
 
-                    <p class="details">
-                        <strong>Visual result:</strong>
-                        {{ item.visual_label }}
-                    </p>
-
-                    <p class="disclaimer">
-                        Possible match only. Verify ownership
-                        with identifying details.
-                    </p>
-
-                </div>
             </div>
 
-            {% endfor %}
-
-        </div>
-
-        {% else %}
-
-        <div class="notice">
-            No found-item reports are available yet.
-            Please check again after more items are reported.
-        </div>
-
-        {% endif %}
-
-    </section>
+        {% endfor %}
 
     {% endif %}
 
+{% endwith %}
+
+
+<!-- =====================================================
+     AI SEARCH
+===================================================== -->
+
+<section class="section search-section"
+         id="search">
+
+
+    <div class="section-intro">
+
+        <div class="section-number">
+            01
+        </div>
+
+        <div>
+
+            <span class="section-label">
+                AI MATCHING
+            </span>
+
+            <h2>
+                Find your lost item
+            </h2>
+
+            <p>
+                Upload a photo and let our AI compare it
+                against reported found items.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form action="/search"
+          method="POST"
+          enctype="multipart/form-data"
+          class="modern-form">
+
+
+        <!-- IMAGE UPLOAD -->
+
+        <div class="upload-area"
+             id="searchDropZone">
+
+            <input
+                type="file"
+                id="searchImage"
+                name="image"
+                accept="image/*"
+                required
+            >
+
+            <div class="upload-content">
+
+                <div class="upload-icon">
+                    ↑
+                </div>
+
+                <h3>
+                    Drop your image here
+                </h3>
+
+                <p>
+                    or click to browse
+                </p>
+
+                <small>
+                    JPG, JPEG, PNG or WEBP • Max 8 MB
+                </small>
+
+            </div>
+
+            <img id="searchPreview"
+                 class="upload-preview"
+                 alt="Preview">
+
+        </div>
+
+
+        <!-- SEARCH DETAILS -->
+
+        <div class="form-fields">
+
+            <div class="field">
+
+                <label>
+                    Last seen location
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span>
+                        ◎
+                    </span>
+
+                    <input
+                        type="text"
+                        name="location"
+                        placeholder="e.g. College Library"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Date lost
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span>
+                        ◷
+                    </span>
+
+                    <input
+                        type="date"
+                        name="item_date"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button type="submit"
+                class="full-button">
+
+            <span>
+                ✦
+            </span>
+
+            Find Possible Matches
+
+            <span>
+                →
+            </span>
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- =====================================================
+     REPORT FOUND ITEM
+===================================================== -->
+
+<section class="section report-section"
+         id="report">
+
+
+    <div class="section-intro">
+
+        <div class="section-number">
+            02
+        </div>
+
+        <div>
+
+            <span class="section-label">
+                COMMUNITY
+            </span>
+
+            <h2>
+                Report an item
+            </h2>
+
+            <p>
+                Found something on campus? Add it to the
+                database so its owner can find it.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form action="/report"
+          method="POST"
+          enctype="multipart/form-data"
+          class="modern-form report-form">
+
+
+        <div class="form-fields">
+
+            <div class="field">
+
+                <label>
+                    Report type
+                </label>
+
+                <select name="item_type"
+                        required>
+
+                    <option value="">
+                        Select type
+                    </option>
+
+                    <option value="lost">
+                        I lost an item
+                    </option>
+
+                    <option value="found">
+                        I found an item
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Item category
+                </label>
+
+                <select name="category"
+                        required>
+
+                    <option value="">
+                        Select category
+                    </option>
+
+                    <option value="Backpack">
+                        🎒 Backpack
+                    </option>
+
+                    <option value="Bottle">
+                        🧴 Bottle
+                    </option>
+
+                    <option value="Electronics">
+                        💻 Electronics
+                    </option>
+
+                    <option value="Books">
+                        📚 Books
+                    </option>
+
+                    <option value="Stationery">
+                        ✏️ Stationery
+                    </option>
+
+                    <option value="Clothing">
+                        👕 Clothing
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-fields">
+
+            <div class="field">
+
+                <label>
+                    Item name
+                </label>
+
+                <input
+                    type="text"
+                    name="item_name"
+                    placeholder="e.g. Black Nike backpack"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Where was it found?"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="form-fields">
+
+            <div class="field">
+
+                <label>
+                    Date
+                </label>
+
+                <input
+                    type="date"
+                    name="item_date"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Description
+                </label>
+
+                <input
+                    type="text"
+                    name="description"
+                    placeholder="Color, brand, stickers..."
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- REPORT IMAGE -->
+
+        <div class="upload-area small-upload"
+             id="reportDropZone">
+
+            <input
+                type="file"
+                id="reportImage"
+                name="image"
+                accept="image/*"
+                required
+            >
+
+            <div class="upload-content">
+
+                <div class="upload-icon">
+                    ↑
+                </div>
+
+                <h3>
+                    Upload item photograph
+                </h3>
+
+                <p>
+                    Click or drag an image here
+                </p>
+
+            </div>
+
+            <img id="reportPreview"
+                 class="upload-preview"
+                 alt="Preview">
+
+        </div>
+
+
+        <button type="submit"
+                class="full-button">
+
+            Submit Item Report
+
+            <span>
+                →
+            </span>
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section class="how-section"
+         id="how">
+
+
+    <div class="center-heading">
+
+        <span class="section-label">
+            HOW IT WORKS
+        </span>
+
+        <h2>
+            From lost to found
+        </h2>
+
+        <p>
+            Three simple steps powered by computer vision.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="step-number">
+                01
+            </div>
+
+            <div class="step-icon">
+                ↑
+            </div>
+
+            <h3>
+                Upload
+            </h3>
+
+            <p>
+                Upload a clear photograph of the item
+                you lost.
+            </p>
+
+        </div>
+
+
+        <div class="step-line"></div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                02
+            </div>
+
+            <div class="step-icon">
+                ✦
+            </div>
+
+            <h3>
+                AI compares
+            </h3>
+
+            <p>
+                Our Siamese CNN extracts visual features
+                and compares images.
+            </p>
+
+        </div>
+
+
+        <div class="step-line"></div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                03
+            </div>
+
+            <div class="step-icon">
+                ✓
+            </div>
+
+            <h3>
+                Find matches
+            </h3>
+
+            <p>
+                Possible matches are ranked using image
+                and contextual information.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SEARCH RESULTS
+===================================================== -->
+
+{% if results is not none %}
+
+<section class="section results-section">
+
+
+    <div class="section-intro">
+
+        <div class="section-number">
+            03
+        </div>
+
+        <div>
+
+            <span class="section-label">
+                AI RESULTS
+            </span>
+
+            <h2>
+                Possible matches
+            </h2>
+
+            <p>
+                Results are ranked using visual similarity,
+                location and date information.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if results %}
+
+
+    <div class="results-grid">
+
+
+        {% for item in results %}
+
+
+        <article class="result-card">
+
+
+            <div class="result-image">
+
+                <img
+                    src="{{ url_for(
+                        'uploaded_file',
+                        filename=item.image_path.split('/')[-1]
+                    ) }}"
+                    alt="Found item"
+                >
+
+                <span class="possible-badge">
+                    Possible Match
+                </span>
+
+            </div>
+
+
+            <div class="result-body">
+
+
+                <div class="result-title">
+
+                    <div>
+
+                        <h3>
+                            {{ item.item_name }}
+                        </h3>
+
+                        <span>
+                            {{ item.category }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="score-circle">
+
+                        <strong>
+                            {{ item.final_score|round|int }}%
+                        </strong>
+
+                        <small>
+                            score
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="score-bar">
+
+                    <div style="width: {{ item.final_score }}%">
+                    </div>
+
+                </div>
+
+
+                <div class="match-details">
+
+                    <div>
+
+                        <span>
+                            Image similarity
+                        </span>
+
+                        <strong>
+                            {{ item.image_score }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Location
+                        </span>
+
+                        <strong>
+                            {% if item.location_score == 100 %}
+                                ✓ Same
+                            {% else %}
+                                —
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Date
+                        </span>
+
+                        <strong>
+                            {% if item.date_score == 100 %}
+                                ✓ Same
+                            {% else %}
+                                —
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-info">
+
+                    <p>
+                        <span>📍</span>
+
+                        {{ item.location
+                           or "Location not provided" }}
+
+                    </p>
+
+
+                    <p>
+                        <span>◷</span>
+
+                        {{ item.item_date
+                           or "Date not provided" }}
+
+                    </p>
+
+                </div>
+
+
+                {% if item.description %}
+
+                <div class="description">
+
+                    {{ item.description }}
+
+                </div>
+
+                {% endif %}
+
+
+                <div class="result-warning">
+
+                    <span>ⓘ</span>
+
+                    AI results indicate a possible match.
+                    Verify identifying details before
+                    claiming ownership.
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="empty-results">
+
+        <div>
+            🔍
+        </div>
+
+        <h3>
+            No possible matches yet
+        </h3>
+
+        <p>
+            There are currently no found-item reports
+            available for comparison.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+
+</section>
+
+{% endif %}
+
+
 </main>
 
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
 <footer>
-    <h3>FindIt AI</h3>
-    <p>AI-Based Lost and Found Object Matching System</p>
-    <p>College Project Prototype</p>
+
+    <div class="footer-inner">
+
+        <div>
+
+            <div class="brand-name footer-brand">
+                FindIt<span>AI</span>
+            </div>
+
+            <p>
+                AI-Based Lost and Found Object Matching System
+            </p>
+
+        </div>
+
+
+        <div class="footer-right">
+
+            <span>
+                College Project Prototype
+            </span>
+
+            <span>
+                •
+            </span>
+
+            <span>
+                Computer Vision + AI
+            </span>
+
+        </div>
+
+    </div>
+
 </footer>
 
+
 </body>
+
 </html>

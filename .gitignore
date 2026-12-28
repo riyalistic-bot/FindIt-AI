@@ -1,0 +1,27 @@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Local database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Uploaded and generated files
+uploads/*
+results/*
+
+# Dataset
+dataset/raw/
+
+# Environment secrets
+.env
+.env.*
+
+# OS files
+.DS_Store
